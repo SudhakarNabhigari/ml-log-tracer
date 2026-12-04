@@ -1,0 +1,6 @@
+{
+  "name": "Log Tracer — ML Log Analysis System",
+  "description": "End-to-end Machine Learning system for server log anomaly detection from uploaded PDFs using TF-IDF and structured log features.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

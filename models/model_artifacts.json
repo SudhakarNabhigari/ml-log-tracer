@@ -1,0 +1,1513 @@
+{
+  "model_info": {
+    "model_name": "Linear SVM (Calibrated)",
+    "model_version": "1.0.0",
+    "trained_at": "2026-12-04T15:55:29.761219+00:00",
+    "dataset_name": "LogHub BGL (Blue Gene/L Supercomputer System Logs)",
+    "dataset_source_url": "https://zenodo.org/records/8196385/files/BGL.zip",
+    "raw_record_count": 23740,
+    "cleaned_record_count": 11807,
+    "train_record_count": 9445,
+    "test_record_count": 2362,
+    "feature_count": 525,
+    "selected_parameters": {},
+    "evaluation_metrics": {
+      "accuracy": 0.9992,
+      "precision": 1.0,
+      "recall": 0.9796,
+      "f1_score": 0.9897,
+      "roc_auc": 0.9978,
+      "confusion_matrix": [
+        [
+          2264,
+          0
+        ],
+        [
+          2,
+          96
+        ]
+      ],
+      "classification_report": {
+        "NORMAL": {
+          "precision": 0.999117387466902,
+          "recall": 1.0,
+          "f1-score": 0.9995584988962473,
+          "support": 2264.0
+        },
+        "ANOMALY": {
+          "precision": 1.0,
+          "recall": 0.9795918367346939,
+          "f1-score": 0.9896907216494846,
+          "support": 98.0
+        },
+        "accuracy": 0.9991532599491956,
+        "macro avg": {
+          "precision": 0.9995586937334511,
+          "recall": 0.9897959183673469,
+          "f1-score": 0.994624610272866,
+          "support": 2362.0
+        },
+        "weighted avg": {
+          "precision": 0.9991540072925768,
+          "recall": 0.9991532599491956,
+          "f1-score": 0.9991490822280921,
+          "support": 2362.0
+        }
+      }
+    },
+    "cv_metrics": {
+      "accuracy": 0.9981,
+      "precision": 0.9846,
+      "recall": 0.9692,
+      "f1_score": 0.9766,
+      "roc_auc": 0.995
+    }
+  },
+  "dataset_inspection": {
+    "dataset_selection_note": "LogHub HDFS_2k was inspected first but contains no per-record Label column, and HDFS_v1 anomaly_label.csv assigns labels at the block-trace level (BlockId) rather than individual log records. Because Log Tracer classifies individual log records extracted from uploaded server log PDFs, LogHub BGL (Blue Gene/L) was selected as the verified LogHub alternative because every record carries an explicit ground-truth NORMAL ('-') or ANOMALY alert label.",
+    "source_name": "LogHub BGL (Blue Gene/L Supercomputer System Logs)",
+    "source_url": "https://zenodo.org/records/8196385/files/BGL.zip",
+    "loghub_repo": "https://github.com/logpai/loghub/tree/master/BGL",
+    "total_source_lines": 4747963,
+    "sampling_strategy": "Deterministic uniform stride (1 in 200 lines across full BGL.log)",
+    "raw_record_count": 23740,
+    "malformed_incomplete_lines": 168,
+    "columns": [
+      "LineId",
+      "Label",
+      "Timestamp",
+      "Date",
+      "Node",
+      "Time",
+      "NodeRepeat",
+      "Type",
+      "Component",
+      "Level",
+      "Content"
+    ],
+    "missing_values_per_column": {
+      "LineId": 0,
+      "Label": 0,
+      "Timestamp": 0,
+      "Date": 0,
+      "Node": 0,
+      "Time": 0,
+      "NodeRepeat": 0,
+      "Type": 0,
+      "Component": 0,
+      "Level": 0,
+      "Content": 168
+    },
+    "exact_row_duplicates": 0,
+    "duplicate_message_contents": 11947,
+    "binary_label_distribution": {
+      "NORMAL": 21999,
+      "ANOMALY": 1741
+    },
+    "top_alert_labels": {
+      "-": 21999,
+      "KERNDTLB": 766,
+      "KERNSTOR": 314,
+      "APPSEV": 246,
+      "KERNMNTF": 157,
+      "KERNTERM": 117,
+      "APPREAD": 30,
+      "KERNREC": 30,
+      "KERNRTSP": 19,
+      "APPRES": 12,
+      "APPTO": 12,
+      "APPUNAV": 11,
+      "KERNMICRO": 7,
+      "KERNMC": 4,
+      "APPOUT": 4
+    },
+    "severity_distribution": {
+      "INFO": 18677,
+      "FATAL": 4273,
+      "SEVERE": 102,
+      "WARNING": 115,
+      "ERROR": 563,
+      "FAILURE": 10
+    },
+    "component_distribution": {
+      "KERNEL": 21620,
+      "APP": 1140,
+      "DISCOVERY": 481,
+      "MMCS": 445,
+      "HARDWARE": 36,
+      "MONITOR": 9,
+      "LINKCARD": 6,
+      "BGLMASTER": 2,
+      "CMCS": 1
+    }
+  },
+  "eda_summary": {
+    "raw_records": 23740,
+    "after_missing_drop": 23572,
+    "after_dedup_records": 11807,
+    "missing_removed": 168,
+    "duplicates_removed": 11765,
+    "class_distribution": {
+      "raw": {
+        "NORMAL": 21999,
+        "ANOMALY": 1741
+      },
+      "cleaned_dedup": {
+        "NORMAL": 11319,
+        "ANOMALY": 488
+      }
+    },
+    "missing_value_summary": [
+      {
+        "column": "LineId",
+        "missing_count": 0
+      },
+      {
+        "column": "Label",
+        "missing_count": 0
+      },
+      {
+        "column": "Timestamp",
+        "missing_count": 0
+      },
+      {
+        "column": "Date",
+        "missing_count": 0
+      },
+      {
+        "column": "Node",
+        "missing_count": 0
+      },
+      {
+        "column": "Time",
+        "missing_count": 0
+      },
+      {
+        "column": "NodeRepeat",
+        "missing_count": 0
+      },
+      {
+        "column": "Type",
+        "missing_count": 0
+      },
+      {
+        "column": "Component",
+        "missing_count": 0
+      },
+      {
+        "column": "Level",
+        "missing_count": 0
+      },
+      {
+        "column": "Content",
+        "missing_count": 168
+      }
+    ],
+    "severity_distribution": [
+      {
+        "level": "INFO",
+        "normal": 10889,
+        "anomaly": 0,
+        "total": 10889
+      },
+      {
+        "level": "FATAL",
+        "normal": 347,
+        "anomaly": 487,
+        "total": 834
+      },
+      {
+        "level": "WARNING",
+        "normal": 44,
+        "anomaly": 0,
+        "total": 44
+      },
+      {
+        "level": "ERROR",
+        "normal": 25,
+        "anomaly": 0,
+        "total": 25
+      },
+      {
+        "level": "SEVERE",
+        "normal": 11,
+        "anomaly": 0,
+        "total": 11
+      },
+      {
+        "level": "FAILURE",
+        "normal": 3,
+        "anomaly": 1,
+        "total": 4
+      }
+    ],
+    "frequent_patterns": [
+      {
+        "pattern": "generating core. token_num",
+        "count": 7442,
+        "anomaly_count": 0,
+        "normal_count": 7442
+      },
+      {
+        "pattern": "iar token_hex dear token_hex",
+        "count": 1114,
+        "anomaly_count": 0,
+        "normal_count": 1114
+      },
+      {
+        "pattern": "token_hex double-hummer alignment exceptions",
+        "count": 590,
+        "anomaly_count": 0,
+        "normal_count": 590
+      },
+      {
+        "pattern": "ce sym token_num at token_hex mask token_hex",
+        "count": 552,
+        "anomaly_count": 0,
+        "normal_count": 552
+      },
+      {
+        "pattern": "token_num ddr errors s detected and corrected on rank token_num symbol token_num bit token",
+        "count": 144,
+        "anomaly_count": 0,
+        "normal_count": 144
+      },
+      {
+        "pattern": "ciod: error reading message prefix on ciostream socket to token_ip link has been severed",
+        "count": 125,
+        "anomaly_count": 125,
+        "normal_count": 0
+      },
+      {
+        "pattern": "token_num total interrupts. token_num critical input interrupts. token_num microseconds to",
+        "count": 108,
+        "anomaly_count": 0,
+        "normal_count": 108
+      },
+      {
+        "pattern": "kernel detected token_num integer alignment exceptions token_num iar token_hex dear token_",
+        "count": 97,
+        "anomaly_count": 0,
+        "normal_count": 97
+      },
+      {
+        "pattern": "ciod: error reading message prefix after load_message on ciostream socket to token_ip : li",
+        "count": 78,
+        "anomaly_count": 78,
+        "normal_count": 0
+      },
+      {
+        "pattern": "token_num floating point alignment exceptions",
+        "count": 77,
+        "anomaly_count": 0,
+        "normal_count": 77
+      },
+      {
+        "pattern": "total of token_num ddr error s detected and corrected over token_num seconds",
+        "count": 53,
+        "anomaly_count": 0,
+        "normal_count": 53
+      },
+      {
+        "pattern": "token_hex floating point alignment exceptions",
+        "count": 53,
+        "anomaly_count": 0,
+        "normal_count": 53
+      }
+    ],
+    "message_length_distribution": [
+      {
+        "range": "1-40",
+        "normal": 9195,
+        "anomaly": 9
+      },
+      {
+        "range": "41-80",
+        "normal": 1318,
+        "anomaly": 147
+      },
+      {
+        "range": "81-120",
+        "normal": 302,
+        "anomaly": 299
+      },
+      {
+        "range": "121-180",
+        "normal": 359,
+        "anomaly": 33
+      },
+      {
+        "range": "181-300",
+        "normal": 25,
+        "anomaly": 0
+      },
+      {
+        "range": "300+",
+        "normal": 120,
+        "anomaly": 0
+      }
+    ],
+    "numeric_stats": {
+      "normal_avg_len": 36.03,
+      "anomaly_avg_len": 89.85,
+      "normal_median_len": 21.0,
+      "anomaly_median_len": 100.0
+    }
+  },
+  "model_comparison": [
+    {
+      "name": "Logistic Regression (Baseline)",
+      "rationale": "Linear baseline classifier over TF-IDF n-grams and scaled log features.",
+      "cv_mean": {
+        "accuracy": 0.9961,
+        "precision": 0.9226,
+        "recall": 0.9897,
+        "f1_score": 0.9545,
+        "roc_auc": 0.9971
+      },
+      "cv_std": {
+        "f1_score": 0.015,
+        "roc_auc": 0.005
+      },
+      "test_metrics": {
+        "accuracy": 0.9953,
+        "precision": 0.9143,
+        "recall": 0.9796,
+        "f1_score": 0.9458,
+        "roc_auc": 0.9998,
+        "confusion_matrix": [
+          [
+            2255,
+            9
+          ],
+          [
+            2,
+            96
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.999113867966327,
+            "recall": 0.9960247349823321,
+            "f1-score": 0.9975669099756691,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.9142857142857143,
+            "recall": 0.9795918367346939,
+            "f1-score": 0.9458128078817734,
+            "support": 98.0
+          },
+          "accuracy": 0.9953429297205758,
+          "macro avg": {
+            "precision": 0.9566997911260207,
+            "recall": 0.987808285858513,
+            "f1-score": 0.9716898589287213,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9955943256036258,
+            "recall": 0.9953429297205758,
+            "f1-score": 0.9954196186948895,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Decision Tree",
+      "rationale": "Interpretable non-linear rule-based decision tree.",
+      "cv_mean": {
+        "accuracy": 0.9968,
+        "precision": 0.9531,
+        "recall": 0.9718,
+        "f1_score": 0.962,
+        "roc_auc": 0.9856
+      },
+      "cv_std": {
+        "f1_score": 0.0102,
+        "roc_auc": 0.0075
+      },
+      "test_metrics": {
+        "accuracy": 0.9979,
+        "precision": 0.9515,
+        "recall": 1.0,
+        "f1_score": 0.9751,
+        "roc_auc": 0.9993,
+        "confusion_matrix": [
+          [
+            2259,
+            5
+          ],
+          [
+            0,
+            98
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 1.0,
+            "recall": 0.997791519434629,
+            "f1-score": 0.9988945390227725,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.9514563106796117,
+            "recall": 1.0,
+            "f1-score": 0.9751243781094527,
+            "support": 98.0
+          },
+          "accuracy": 0.997883149872989,
+          "macro avg": {
+            "precision": 0.9757281553398058,
+            "recall": 0.9988957597173145,
+            "f1-score": 0.9870094585661127,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9979859095878925,
+            "recall": 0.997883149872989,
+            "f1-score": 0.9979083088070632,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Random Forest",
+      "rationale": "Bagging ensemble of randomized decision trees reducing variance.",
+      "cv_mean": {
+        "accuracy": 0.9979,
+        "precision": 0.9772,
+        "recall": 0.9718,
+        "f1_score": 0.9743,
+        "roc_auc": 0.9999
+      },
+      "cv_std": {
+        "f1_score": 0.0072,
+        "roc_auc": 0.0001
+      },
+      "test_metrics": {
+        "accuracy": 0.9983,
+        "precision": 0.97,
+        "recall": 0.9898,
+        "f1_score": 0.9798,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            2261,
+            3
+          ],
+          [
+            1,
+            97
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9995579133510168,
+            "recall": 0.9986749116607774,
+            "f1-score": 0.999116217410517,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.97,
+            "recall": 0.9897959183673469,
+            "f1-score": 0.9797979797979798,
+            "support": 98.0
+          },
+          "accuracy": 0.9983065198983911,
+          "macro avg": {
+            "precision": 0.9847789566755084,
+            "recall": 0.9942354150140622,
+            "f1-score": 0.9894570986042484,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9983315477674437,
+            "recall": 0.9983065198983911,
+            "f1-score": 0.9983146986611399,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Gradient Boosting",
+      "rationale": "Sequential boosting ensemble minimizing residual classification loss.",
+      "cv_mean": {
+        "accuracy": 0.9985,
+        "precision": 1.0,
+        "recall": 0.9641,
+        "f1_score": 0.9816,
+        "roc_auc": 0.9999
+      },
+      "cv_std": {
+        "f1_score": 0.0098,
+        "roc_auc": 0.0001
+      },
+      "test_metrics": {
+        "accuracy": 0.9983,
+        "precision": 0.9796,
+        "recall": 0.9796,
+        "f1_score": 0.9796,
+        "roc_auc": 0.9998,
+        "confusion_matrix": [
+          [
+            2262,
+            2
+          ],
+          [
+            2,
+            96
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9991166077738516,
+            "recall": 0.9991166077738516,
+            "f1-score": 0.9991166077738516,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.9795918367346939,
+            "recall": 0.9795918367346939,
+            "f1-score": 0.9795918367346939,
+            "support": 98.0
+          },
+          "accuracy": 0.9983065198983911,
+          "macro avg": {
+            "precision": 0.9893542222542727,
+            "recall": 0.9893542222542727,
+            "f1-score": 0.9893542222542727,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9983065198983911,
+            "recall": 0.9983065198983911,
+            "f1-score": 0.9983065198983911,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Linear SVM (Calibrated)",
+      "rationale": "Maximum-margin classifier suited to sparse high-dimensional TF-IDF log spaces.",
+      "cv_mean": {
+        "accuracy": 0.9981,
+        "precision": 0.9846,
+        "recall": 0.9692,
+        "f1_score": 0.9766,
+        "roc_auc": 0.995
+      },
+      "cv_std": {
+        "f1_score": 0.009,
+        "roc_auc": 0.006
+      },
+      "test_metrics": {
+        "accuracy": 0.9992,
+        "precision": 1.0,
+        "recall": 0.9796,
+        "f1_score": 0.9897,
+        "roc_auc": 0.9978,
+        "confusion_matrix": [
+          [
+            2264,
+            0
+          ],
+          [
+            2,
+            96
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.999117387466902,
+            "recall": 1.0,
+            "f1-score": 0.9995584988962473,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 1.0,
+            "recall": 0.9795918367346939,
+            "f1-score": 0.9896907216494846,
+            "support": 98.0
+          },
+          "accuracy": 0.9991532599491956,
+          "macro avg": {
+            "precision": 0.9995586937334511,
+            "recall": 0.9897959183673469,
+            "f1-score": 0.994624610272866,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9991540072925768,
+            "recall": 0.9991532599491956,
+            "f1-score": 0.9991490822280921,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tuned Logistic Regression",
+      "rationale": "GridSearchCV-tuned linear model optimizing F1-score.",
+      "cv_mean": {
+        "accuracy": 0.9983,
+        "precision": 0.9796,
+        "recall": 0.9796,
+        "f1_score": 0.9756,
+        "roc_auc": 0.9997
+      },
+      "cv_std": {
+        "f1_score": 0.0,
+        "roc_auc": 0.0
+      },
+      "test_metrics": {
+        "accuracy": 0.9983,
+        "precision": 0.9796,
+        "recall": 0.9796,
+        "f1_score": 0.9796,
+        "roc_auc": 0.9997,
+        "confusion_matrix": [
+          [
+            2262,
+            2
+          ],
+          [
+            2,
+            96
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9991166077738516,
+            "recall": 0.9991166077738516,
+            "f1-score": 0.9991166077738516,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.9795918367346939,
+            "recall": 0.9795918367346939,
+            "f1-score": 0.9795918367346939,
+            "support": 98.0
+          },
+          "accuracy": 0.9983065198983911,
+          "macro avg": {
+            "precision": 0.9893542222542727,
+            "recall": 0.9893542222542727,
+            "f1-score": 0.9893542222542727,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9983065198983911,
+            "recall": 0.9983065198983911,
+            "f1-score": 0.9983065198983911,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tuned Random Forest",
+      "rationale": "GridSearchCV-tuned bagging ensemble optimizing F1-score.",
+      "cv_mean": {
+        "accuracy": 0.9987,
+        "precision": 1.0,
+        "recall": 0.9694,
+        "f1_score": 0.9818,
+        "roc_auc": 0.9999
+      },
+      "cv_std": {
+        "f1_score": 0.0,
+        "roc_auc": 0.0
+      },
+      "test_metrics": {
+        "accuracy": 0.9987,
+        "precision": 1.0,
+        "recall": 0.9694,
+        "f1_score": 0.9845,
+        "roc_auc": 0.9999,
+        "confusion_matrix": [
+          [
+            2264,
+            0
+          ],
+          [
+            3,
+            95
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9986766651962946,
+            "recall": 1.0,
+            "f1-score": 0.9993378945045244,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 1.0,
+            "recall": 0.9693877551020408,
+            "f1-score": 0.9844559585492227,
+            "support": 98.0
+          },
+          "accuracy": 0.9987298899237934,
+          "macro avg": {
+            "precision": 0.9993383325981473,
+            "recall": 0.9846938775510203,
+            "f1-score": 0.9918969265268736,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9987315707046617,
+            "recall": 0.9987298899237934,
+            "f1-score": 0.9987204390753882,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Soft Voting Ensemble",
+      "rationale": "Combines Tuned LR, Tuned RF, Gradient Boosting, and Calibrated Linear SVM via averaged class probabilities.",
+      "cv_mean": {
+        "accuracy": 0.9982,
+        "precision": 0.9948,
+        "recall": 0.9615,
+        "f1_score": 0.9778,
+        "roc_auc": 0.9999
+      },
+      "cv_std": {
+        "f1_score": 0.0107,
+        "roc_auc": 0.0001
+      },
+      "test_metrics": {
+        "accuracy": 0.9987,
+        "precision": 1.0,
+        "recall": 0.9694,
+        "f1_score": 0.9845,
+        "roc_auc": 0.9999,
+        "confusion_matrix": [
+          [
+            2264,
+            0
+          ],
+          [
+            3,
+            95
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9986766651962946,
+            "recall": 1.0,
+            "f1-score": 0.9993378945045244,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 1.0,
+            "recall": 0.9693877551020408,
+            "f1-score": 0.9844559585492227,
+            "support": 98.0
+          },
+          "accuracy": 0.9987298899237934,
+          "macro avg": {
+            "precision": 0.9993383325981473,
+            "recall": 0.9846938775510203,
+            "f1-score": 0.9918969265268736,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9987315707046617,
+            "recall": 0.9987298899237934,
+            "f1-score": 0.9987204390753882,
+            "support": 2362.0
+          }
+        }
+      }
+    }
+  ],
+  "hyperparameter_tuning": [
+    {
+      "model": "Logistic Regression",
+      "parameters_tested": {
+        "clf__C": [
+          0.25,
+          1.0,
+          4.0
+        ],
+        "clf__class_weight": [
+          "balanced",
+          null
+        ]
+      },
+      "best_params": {
+        "clf__C": 1.0,
+        "clf__class_weight": null
+      },
+      "best_cv_f1": 0.9756,
+      "before_test": {
+        "accuracy": 0.9953,
+        "precision": 0.9143,
+        "recall": 0.9796,
+        "f1_score": 0.9458,
+        "roc_auc": 0.9998,
+        "confusion_matrix": [
+          [
+            2255,
+            9
+          ],
+          [
+            2,
+            96
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.999113867966327,
+            "recall": 0.9960247349823321,
+            "f1-score": 0.9975669099756691,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.9142857142857143,
+            "recall": 0.9795918367346939,
+            "f1-score": 0.9458128078817734,
+            "support": 98.0
+          },
+          "accuracy": 0.9953429297205758,
+          "macro avg": {
+            "precision": 0.9566997911260207,
+            "recall": 0.987808285858513,
+            "f1-score": 0.9716898589287213,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9955943256036258,
+            "recall": 0.9953429297205758,
+            "f1-score": 0.9954196186948895,
+            "support": 2362.0
+          }
+        }
+      },
+      "after_test": {
+        "accuracy": 0.9983,
+        "precision": 0.9796,
+        "recall": 0.9796,
+        "f1_score": 0.9796,
+        "roc_auc": 0.9997,
+        "confusion_matrix": [
+          [
+            2262,
+            2
+          ],
+          [
+            2,
+            96
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9991166077738516,
+            "recall": 0.9991166077738516,
+            "f1-score": 0.9991166077738516,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.9795918367346939,
+            "recall": 0.9795918367346939,
+            "f1-score": 0.9795918367346939,
+            "support": 98.0
+          },
+          "accuracy": 0.9983065198983911,
+          "macro avg": {
+            "precision": 0.9893542222542727,
+            "recall": 0.9893542222542727,
+            "f1-score": 0.9893542222542727,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9983065198983911,
+            "recall": 0.9983065198983911,
+            "f1-score": 0.9983065198983911,
+            "support": 2362.0
+          }
+        }
+      }
+    },
+    {
+      "model": "Random Forest",
+      "parameters_tested": {
+        "clf__n_estimators": [
+          150,
+          250
+        ],
+        "clf__max_depth": [
+          20,
+          null
+        ],
+        "clf__class_weight": [
+          "balanced",
+          "balanced_subsample"
+        ]
+      },
+      "best_params": {
+        "clf__class_weight": "balanced",
+        "clf__max_depth": 20,
+        "clf__n_estimators": 250
+      },
+      "best_cv_f1": 0.9818,
+      "before_test": {
+        "accuracy": 0.9983,
+        "precision": 0.97,
+        "recall": 0.9898,
+        "f1_score": 0.9798,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            2261,
+            3
+          ],
+          [
+            1,
+            97
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9995579133510168,
+            "recall": 0.9986749116607774,
+            "f1-score": 0.999116217410517,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 0.97,
+            "recall": 0.9897959183673469,
+            "f1-score": 0.9797979797979798,
+            "support": 98.0
+          },
+          "accuracy": 0.9983065198983911,
+          "macro avg": {
+            "precision": 0.9847789566755084,
+            "recall": 0.9942354150140622,
+            "f1-score": 0.9894570986042484,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9983315477674437,
+            "recall": 0.9983065198983911,
+            "f1-score": 0.9983146986611399,
+            "support": 2362.0
+          }
+        }
+      },
+      "after_test": {
+        "accuracy": 0.9987,
+        "precision": 1.0,
+        "recall": 0.9694,
+        "f1_score": 0.9845,
+        "roc_auc": 0.9999,
+        "confusion_matrix": [
+          [
+            2264,
+            0
+          ],
+          [
+            3,
+            95
+          ]
+        ],
+        "classification_report": {
+          "NORMAL": {
+            "precision": 0.9986766651962946,
+            "recall": 1.0,
+            "f1-score": 0.9993378945045244,
+            "support": 2264.0
+          },
+          "ANOMALY": {
+            "precision": 1.0,
+            "recall": 0.9693877551020408,
+            "f1-score": 0.9844559585492227,
+            "support": 98.0
+          },
+          "accuracy": 0.9987298899237934,
+          "macro avg": {
+            "precision": 0.9993383325981473,
+            "recall": 0.9846938775510203,
+            "f1-score": 0.9918969265268736,
+            "support": 2362.0
+          },
+          "weighted avg": {
+            "precision": 0.9987315707046617,
+            "recall": 0.9987298899237934,
+            "f1-score": 0.9987204390753882,
+            "support": 2362.0
+          }
+        }
+      }
+    }
+  ],
+  "diversity_analysis": {
+    "total_test_records": 2362,
+    "unanimous_agreement_count": 2344,
+    "disagreement_record_count": 18,
+    "disagreement_rate_pct": 0.76,
+    "pairwise_disagreements": [
+      {
+        "model_a": "Logistic Regression (Baseline)",
+        "model_b": "Decision Tree",
+        "disagreement_count": 14,
+        "disagreement_pct": 0.59
+      },
+      {
+        "model_a": "Logistic Regression (Baseline)",
+        "model_b": "Random Forest",
+        "disagreement_count": 9,
+        "disagreement_pct": 0.38
+      },
+      {
+        "model_a": "Logistic Regression (Baseline)",
+        "model_b": "Gradient Boosting",
+        "disagreement_count": 13,
+        "disagreement_pct": 0.55
+      },
+      {
+        "model_a": "Logistic Regression (Baseline)",
+        "model_b": "Linear SVM (Calibrated)",
+        "disagreement_count": 9,
+        "disagreement_pct": 0.38
+      },
+      {
+        "model_a": "Decision Tree",
+        "model_b": "Random Forest",
+        "disagreement_count": 7,
+        "disagreement_pct": 0.3
+      },
+      {
+        "model_a": "Decision Tree",
+        "model_b": "Gradient Boosting",
+        "disagreement_count": 9,
+        "disagreement_pct": 0.38
+      },
+      {
+        "model_a": "Decision Tree",
+        "model_b": "Linear SVM (Calibrated)",
+        "disagreement_count": 7,
+        "disagreement_pct": 0.3
+      },
+      {
+        "model_a": "Random Forest",
+        "model_b": "Gradient Boosting",
+        "disagreement_count": 6,
+        "disagreement_pct": 0.25
+      },
+      {
+        "model_a": "Random Forest",
+        "model_b": "Linear SVM (Calibrated)",
+        "disagreement_count": 4,
+        "disagreement_pct": 0.17
+      },
+      {
+        "model_a": "Gradient Boosting",
+        "model_b": "Linear SVM (Calibrated)",
+        "disagreement_count": 4,
+        "disagreement_pct": 0.17
+      }
+    ],
+    "sample_disagreements": [
+      {
+        "level": "INFO",
+        "component": "KERNEL",
+        "content": "data cache search parity error detected. attempting to correct",
+        "actual_label": "NORMAL",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "NORMAL",
+          "Decision Tree": "NORMAL",
+          "Random Forest": "NORMAL",
+          "Gradient Boosting": "ANOMALY",
+          "Linear SVM (Calibrated)": "NORMAL"
+        }
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "rts tree/torus link training failed: wanted: B C X+ X- Y+ Y- Z+ Z- got: B C X+ X- Y- Z-",
+        "actual_label": "NORMAL",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "ANOMALY",
+          "Decision Tree": "NORMAL",
+          "Random Forest": "ANOMALY",
+          "Gradient Boosting": "NORMAL",
+          "Linear SVM (Calibrated)": "NORMAL"
+        }
+      },
+      {
+        "level": "FAILURE",
+        "component": "MONITOR",
+        "content": "monitor caught java.lang.IllegalStateException: while executing CONTROL Operation caught java.net.SocketException: Broken pipe and is stoppi",
+        "actual_label": "NORMAL",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "NORMAL",
+          "Decision Tree": "ANOMALY",
+          "Random Forest": "NORMAL",
+          "Gradient Boosting": "NORMAL",
+          "Linear SVM (Calibrated)": "NORMAL"
+        }
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "rts: bad message header: expecting type 5 instead of type 4 (softheader=001d22e8 ac8a0004 00000001 00000000) PSR0=00000f00 PSR1=00000000 PRX",
+        "actual_label": "NORMAL",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "NORMAL",
+          "Decision Tree": "ANOMALY",
+          "Random Forest": "NORMAL",
+          "Gradient Boosting": "NORMAL",
+          "Linear SVM (Calibrated)": "NORMAL"
+        }
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "Floating Point Status and Control Register: 0xa2264000",
+        "actual_label": "NORMAL",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "NORMAL",
+          "Decision Tree": "ANOMALY",
+          "Random Forest": "ANOMALY",
+          "Gradient Boosting": "NORMAL",
+          "Linear SVM (Calibrated)": "NORMAL"
+        }
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "Microloader Assertion",
+        "actual_label": "ANOMALY",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "NORMAL",
+          "Decision Tree": "ANOMALY",
+          "Random Forest": "NORMAL",
+          "Gradient Boosting": "NORMAL",
+          "Linear SVM (Calibrated)": "NORMAL"
+        }
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "d-cache flush parity error........1",
+        "actual_label": "NORMAL",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "ANOMALY",
+          "Decision Tree": "NORMAL",
+          "Random Forest": "NORMAL",
+          "Gradient Boosting": "NORMAL",
+          "Linear SVM (Calibrated)": "NORMAL"
+        }
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "rts panic! - stopping execution",
+        "actual_label": "ANOMALY",
+        "model_votes": {
+          "Logistic Regression (Baseline)": "ANOMALY",
+          "Decision Tree": "ANOMALY",
+          "Random Forest": "ANOMALY",
+          "Gradient Boosting": "NORMAL",
+          "Linear SVM (Calibrated)": "ANOMALY"
+        }
+      }
+    ],
+    "ensemble_comparison_note": "Soft Voting Ensemble achieved F1=0.9845 vs best individual model Linear SVM (Calibrated) (F1=0.9897). The ensemble matched or trailed the strongest individual model, demonstrating that combining models does not automatically surpass the best single model."
+  },
+  "explainability": {
+    "top_tree_features": [
+      {
+        "feature": "num:is_info_level",
+        "importance": 0.08059
+      },
+      {
+        "feature": "num:severity_score",
+        "importance": 0.07838
+      },
+      {
+        "feature": "num:train_pattern_freq_log1p",
+        "importance": 0.06221
+      },
+      {
+        "feature": "num:is_fatal_or_critical",
+        "importance": 0.06075
+      },
+      {
+        "feature": "num:msg_word_count",
+        "importance": 0.05253
+      },
+      {
+        "feature": "tfidf:token_num",
+        "importance": 0.04629
+      },
+      {
+        "feature": "num:digit_ratio",
+        "importance": 0.03884
+      },
+      {
+        "feature": "num:msg_char_len",
+        "importance": 0.03153
+      },
+      {
+        "feature": "num:punct_count",
+        "importance": 0.03098
+      },
+      {
+        "feature": "tfidf:message",
+        "importance": 0.02412
+      },
+      {
+        "feature": "tfidf:failed",
+        "importance": 0.02208
+      },
+      {
+        "feature": "tfidf:core",
+        "importance": 0.02135
+      },
+      {
+        "feature": "tfidf:generating",
+        "importance": 0.02027
+      },
+      {
+        "feature": "tfidf:core token_num",
+        "importance": 0.01705
+      },
+      {
+        "feature": "tfidf:ciostream socket",
+        "importance": 0.01525
+      }
+    ],
+    "top_anomaly_tfidf_terms": [
+      {
+        "term": "mount",
+        "weight": 1.2946
+      },
+      {
+        "term": "lustre mount",
+        "weight": 1.1476
+      },
+      {
+        "term": "lustre",
+        "weight": 1.1476
+      },
+      {
+        "term": "mount failed",
+        "weight": 1.1171
+      },
+      {
+        "term": "machine",
+        "weight": 0.9902
+      },
+      {
+        "term": "point gb1",
+        "weight": 0.8699
+      },
+      {
+        "term": "type token_num",
+        "weight": 0.8389
+      },
+      {
+        "term": "gb1",
+        "weight": 0.831
+      },
+      {
+        "term": "check",
+        "weight": 0.8241
+      },
+      {
+        "term": "type",
+        "weight": 0.8042
+      },
+      {
+        "term": "map",
+        "weight": 0.7827
+      },
+      {
+        "term": "signal",
+        "weight": 0.7575
+      }
+    ],
+    "top_normal_tfidf_terms": [
+      {
+        "term": "token_num",
+        "weight": -1.6465
+      },
+      {
+        "term": "error",
+        "weight": -1.077
+      },
+      {
+        "term": "token_hex",
+        "weight": -0.8359
+      },
+      {
+        "term": "address",
+        "weight": -0.8222
+      },
+      {
+        "term": "token_num token_hex",
+        "weight": -0.6704
+      },
+      {
+        "term": "token_num token_num",
+        "weight": -0.6138
+      },
+      {
+        "term": "directory",
+        "weight": -0.5956
+      },
+      {
+        "term": "torus",
+        "weight": -0.57
+      },
+      {
+        "term": "ddr",
+        "weight": -0.5206
+      },
+      {
+        "term": "token_hex token_num",
+        "weight": -0.481
+      },
+      {
+        "term": "such",
+        "weight": -0.4733
+      },
+      {
+        "term": "no such",
+        "weight": -0.4733
+      }
+    ],
+    "caveat": "Feature importances and linear coefficients reflect statistical patterns learned from historical BGL logs; high weight indicates predictive association, not root-cause causation."
+  },
+  "error_analysis": {
+    "selected_model": "Linear SVM (Calibrated)",
+    "total_test_samples": 2362,
+    "true_negatives": 2264,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "true_positives": 96,
+    "false_positive_examples": [],
+    "false_negative_examples": [
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "Microloader Assertion",
+        "actual": "ANOMALY",
+        "predicted": "NORMAL",
+        "anomaly_probability": 0.0015
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "data storage interrupt",
+        "actual": "ANOMALY",
+        "predicted": "NORMAL",
+        "anomaly_probability": 0.1334
+      }
+    ],
+    "true_positive_examples": [
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "Lustre mount FAILED : bglio516 : point /p/gb1",
+        "actual": "ANOMALY",
+        "predicted": "ANOMALY",
+        "anomaly_probability": 0.8047
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "Lustre mount FAILED : bglio589 : point /p/gb1",
+        "actual": "ANOMALY",
+        "predicted": "ANOMALY",
+        "anomaly_probability": 0.82
+      },
+      {
+        "level": "FATAL",
+        "component": "APP",
+        "content": "ciod: Error reading message prefix on CioStream socket to 172.16.96.116:52690, Link has been severed",
+        "actual": "ANOMALY",
+        "predicted": "ANOMALY",
+        "anomaly_probability": 1.0
+      },
+      {
+        "level": "FATAL",
+        "component": "APP",
+        "content": "ciod: Error reading message prefix after LOAD_MESSAGE on CioStream socket to 172.16.96.116:34223: Link has been severed",
+        "actual": "ANOMALY",
+        "predicted": "ANOMALY",
+        "anomaly_probability": 1.0
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "Lustre mount FAILED : bglio833 : point /p/gb1",
+        "actual": "ANOMALY",
+        "predicted": "ANOMALY",
+        "anomaly_probability": 0.82
+      }
+    ],
+    "true_negative_examples": [
+      {
+        "level": "INFO",
+        "component": "KERNEL",
+        "content": "iar 003a9260 dear 00ef4c78",
+        "actual": "NORMAL",
+        "predicted": "NORMAL",
+        "anomaly_probability": 0.0006
+      },
+      {
+        "level": "FATAL",
+        "component": "KERNEL",
+        "content": "2",
+        "actual": "NORMAL",
+        "predicted": "NORMAL",
+        "anomaly_probability": 0.0001
+      },
+      {
+        "level": "INFO",
+        "component": "KERNEL",
+        "content": "generating core.1663",
+        "actual": "NORMAL",
+        "predicted": "NORMAL",
+        "anomaly_probability": 0.0008
+      },
+      {
+        "level": "INFO",
+        "component": "KERNEL",
+        "content": "generating core.7296",
+        "actual": "NORMAL",
+        "predicted": "NORMAL",
+        "anomaly_probability": 0.0008
+      },
+      {
+        "level": "INFO",
+        "component": "KERNEL",
+        "content": "CE sym 20, at 0x180462c0, mask 0x02",
+        "actual": "NORMAL",
+        "predicted": "NORMAL",
+        "anomaly_probability": 0.0006
+      }
+    ],
+    "common_false_positive_patterns": [],
+    "common_false_negative_patterns": [
+      {
+        "pattern": "microloader assertion",
+        "count": 1
+      },
+      {
+        "pattern": "data storage interrupt",
+        "count": 1
+      }
+    ]
+  }
+}

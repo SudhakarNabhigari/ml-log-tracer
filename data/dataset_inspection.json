@@ -1,0 +1,78 @@
+{
+  "dataset_selection_note": "LogHub HDFS_2k was inspected first but contains no per-record Label column, and HDFS_v1 anomaly_label.csv assigns labels at the block-trace level (BlockId) rather than individual log records. Because Log Tracer classifies individual log records extracted from uploaded server log PDFs, LogHub BGL (Blue Gene/L) was selected as the verified LogHub alternative because every record carries an explicit ground-truth NORMAL ('-') or ANOMALY alert label.",
+  "source_name": "LogHub BGL (Blue Gene/L Supercomputer System Logs)",
+  "source_url": "https://zenodo.org/records/8196385/files/BGL.zip",
+  "loghub_repo": "https://github.com/logpai/loghub/tree/master/BGL",
+  "total_source_lines": 4747963,
+  "sampling_strategy": "Deterministic uniform stride (1 in 200 lines across full BGL.log)",
+  "raw_record_count": 23740,
+  "malformed_incomplete_lines": 168,
+  "columns": [
+    "LineId",
+    "Label",
+    "Timestamp",
+    "Date",
+    "Node",
+    "Time",
+    "NodeRepeat",
+    "Type",
+    "Component",
+    "Level",
+    "Content"
+  ],
+  "missing_values_per_column": {
+    "LineId": 0,
+    "Label": 0,
+    "Timestamp": 0,
+    "Date": 0,
+    "Node": 0,
+    "Time": 0,
+    "NodeRepeat": 0,
+    "Type": 0,
+    "Component": 0,
+    "Level": 0,
+    "Content": 168
+  },
+  "exact_row_duplicates": 0,
+  "duplicate_message_contents": 11947,
+  "binary_label_distribution": {
+    "NORMAL": 21999,
+    "ANOMALY": 1741
+  },
+  "top_alert_labels": {
+    "-": 21999,
+    "KERNDTLB": 766,
+    "KERNSTOR": 314,
+    "APPSEV": 246,
+    "KERNMNTF": 157,
+    "KERNTERM": 117,
+    "APPREAD": 30,
+    "KERNREC": 30,
+    "KERNRTSP": 19,
+    "APPRES": 12,
+    "APPTO": 12,
+    "APPUNAV": 11,
+    "KERNMICRO": 7,
+    "KERNMC": 4,
+    "APPOUT": 4
+  },
+  "severity_distribution": {
+    "INFO": 18677,
+    "FATAL": 4273,
+    "SEVERE": 102,
+    "WARNING": 115,
+    "ERROR": 563,
+    "FAILURE": 10
+  },
+  "component_distribution": {
+    "KERNEL": 21620,
+    "APP": 1140,
+    "DISCOVERY": 481,
+    "MMCS": 445,
+    "HARDWARE": 36,
+    "MONITOR": 9,
+    "LINKCARD": 6,
+    "BGLMASTER": 2,
+    "CMCS": 1
+  }
+}
